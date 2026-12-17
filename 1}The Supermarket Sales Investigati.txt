@@ -1,0 +1,27 @@
+1}The Supermarket Sales Investigation
+
+
+import java.util.Scanner;
+public class SupermarketSales {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        long[] sales = new long[n];
+        long totalSum = 0;
+        for (int i = 0; i < n; i++) {
+            sales[i] = sc.nextLong();
+            totalSum += sales[i];
+        }
+        double average = (double) totalSum / n;
+        int count = 0;
+        long aboveAvgSum = 0;
+        for (int i = 0; i < n; i++) {
+            if (sales[i] > average) {
+                count++;
+                aboveAvgSum += sales[i];
+            }
+        }
+
+        System.out.printf("%.2f %d %d\n", average, count, aboveAvgSum);
+    }
+}
