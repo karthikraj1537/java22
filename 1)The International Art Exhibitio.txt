@@ -1,0 +1,57 @@
+1)The International Art Exhibitio
+
+Concepts: Matrix rotation and in-place modification.
+Problem Statement: An artist named Leonardo creates a digital painting using a square
+arrangement of colored tiles. Each tile is represented by an integer identifying its color. During an
+international exhibition, the event coordinator, Samantha, discovers that the painting must be
+displayed after turning it exactly 90 degrees in the clockwise direction. Since the digital display
+system has limited memory, the technical team cannot create another painting of the same size.
+Instead, they must rearrange the tiles within the existing display. Given the original painting, help the
+technical team generate the modified arrangement.
+Input Format: The first line contains an integer N. The next N lines contain N integers representing
+the painting.
+Output Format: Print the painting after rotating it 90 degrees clockwise.
+Constraints: 1 ≤ N ≤ 500; −109 ≤ arr[i][j] ≤ 109. Do not create an additional matrix. The rotation must
+be performed in place. Expected time complexity: O(N2). Expected auxiliary space complexity: O(1)
+
+
+solution:
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] matrix = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            int left = 0;
+            int right = n - 1;
+            while (left < right) {
+                int temp = matrix[i][left];
+                matrix[i][left] = matrix[i][right];
+                matrix[i][right] = temp;
+                left++;
+                right--;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+        sc.close();
+    }
+}
