@@ -1,0 +1,63 @@
+2)The Robot's Warehouse Exploration
+
+Concepts: Spiral matrix traversal and boundary management.
+Problem Statement: A logistics company develops an automated robot under the supervision of
+engineers Ethan and Vaishnavi. The robot is responsible for collecting packages from a rectangular
+warehouse containing several storage compartments. The robot begins its journey at the top-left
+compartment and initially moves towards the right. Whenever it reaches the warehouse boundary or
+a previously visited compartment, it turns 90 degrees clockwise and continues its journey. The robot
+must visit every compartment exactly once until all packages have been collected. Given the
+identification numbers of the packages stored in the warehouse, determine the order in which the
+robot collects them.
+Input Format: The first line contains R and C. The next R lines contain C integers representing
+package identification numbers.
+Output Format: Print the package identification numbers in the order in which the robot collects
+them.
+Constraints: 1 ≤ R, C ≤ 500; −109 ≤ arr[i][j] ≤ 109. Every position must be visited exactly once. Do
+not use an additional visited matrix. Expected time complexity: O(R × C). Expected auxiliary space
+complexity: O(1), excluding output storage
+
+
+
+solution:
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int rows = sc.nextInt();
+        int cols = sc.nextInt();
+        int[][] matrix = new int[rows][cols];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
+        int top = 0;
+        int bottom = rows - 1;
+        int left = 0;
+        int right = cols - 1;
+        while (top <= bottom && left <= right) {
+            for (int j = left; j <= right; j++) {
+                System.out.print(matrix[top][j] + " ");
+            }
+            top++;
+            for (int i = top; i <= bottom; i++) {
+                System.out.print(matrix[i][right] + " ");
+            }
+            right--;
+            if (top <= bottom) {
+                for (int j = right; j >= left; j--) {
+                    System.out.print(matrix[bottom][j] + " ");
+                }
+                bottom--;
+            }
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--) {
+                    System.out.print(matrix[i][left] + " ");
+                }
+                left++;
+            }
+        }
+        sc.close();
+    }
+}
