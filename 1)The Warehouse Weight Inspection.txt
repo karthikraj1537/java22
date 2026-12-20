@@ -1,0 +1,30 @@
+1)The Warehouse Weight Inspection
+import java.util.*;
+
+public class Main {
+    static int count = 0;
+    static long sum = 0;
+
+    static void inspect(int[] a, int index, int W) {
+        if (index == a.length) return; // 
+        
+        if (a[index] > W) {
+            count++;
+            sum += a[index];
+        }
+        inspect(a, index + 1, W);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int N = sc.nextInt();
+        int[] a = new int[N];
+        for (int i = 0; i < N; i++) a[i] = sc.nextInt();
+        int W = sc.nextInt();
+
+        inspect(a, 0, W);
+        System.out.println(count);
+        System.out.println(sum);
+    }
+}
