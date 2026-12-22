@@ -1,0 +1,238 @@
+Problem 4: The Intelligent Mobile Network Subscription System
+Program:
+import java.util.Scanner;
+class MobileSubscription {
+String customerName;
+
+int dataAllowance;
+
+int callingAllowance;
+
+MobileSubscription() {
+
+this("Guest", 20, 100);
+
+}
+MobileSubscription(String customerName) {
+this(customerName, 20, 100);
+
+}
+MobileSubscription(String customerName, int dataAllowance) {
+this(customerName, dataAllowance, 100);
+
+}
+
+
+MobileSubscription(String customerName, int dataAllowance,
+int callingAllowance) {
+
+
+this.customerName = customerName;
+
+this.dataAllowance = dataAllowance;
+
+this.callingAllowance = callingAllowance;
+
+}
+double calculateSubscriptionCharge() {
+
+return 99 + (dataAllowance * 10)
+
++ (callingAllowance * 0.50);
+
+}
+double calculateExtraCharge(int dataUsed, int minutesUsed) {
+int extraData = Math.max(0, dataUsed - dataAllowance);
+
+int extraMinutes = Math.max(0, minutesUsed - callingAllowance);
+return (extraData * 15) + extraMinutes;
+
+}
+
+double calculateFinalBill(int dataUsed, int minutesUsed) {
+return calculateSubscriptionCharge()
+
++ calculateExtraCharge(dataUsed, minutesUsed);
+
+}
+
+
+void displaySubscription() {
+
+System.out.println(customerName);
+
+System.out.println(dataAllowance + " " + callingAllowance);
+
+}
+
+}
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int T = sc.nextInt();
+MobileSubscription obj;
+
+
+if (T == 1) {
+
+obj = new MobileSubscription();
+
+}
+
+else if (T == 2) {
+
+String name = sc.next();
+
+obj = new MobileSubscription(name);
+
+}
+
+else if (T == 3) {
+
+String name = sc.next();
+
+int data = sc.nextInt();
+
+
+obj = new MobileSubscription(name, data);
+
+}
+
+else {
+String name = sc.next();
+int data = sc.nextInt();
+int calls = sc.nextInt();
+obj = new MobileSubscription(name, data, calls);
+
+}
+int dataUsed = sc.nextInt();
+
+int minutesUsed = sc.nextInt();
+obj.displaySubscription();
+System.out.printf("%.2f%n",
+
+obj.calculateSubscriptionCharge());
+System.out.printf("%.2f%n",
+
+obj.calculateExtraCharge(dataUsed, minutesUsed));
+
+
+System.out.printf("%.2f%n",
+
+obj.calculateFinalBill(dataUsed, minutesUsed));
+
+
+}
+
+}
+
+Output:
+
+4
+
+Nithis 30 200
+
+35 250
+
+Nithish
+
+30 200
+
+499.00
+
+125.00
+
+624.00
+
+
+
+
+
+
+
+
+
+Program:
+
+
+import java.util.Scanner;
+
+
+class Employee {
+
+
+String name;
+
+int basicSalary;
+
+
+void setDetails(String n, int salary) {
+
+name = n;
+
+basicSalary = salary;
+
+}
+
+
+int calculateBonus() {
+
+return basicSalary * 10 / 100;
+
+}
+
+
+int calculateTotalSalary() {
+
+return basicSalary + calculateBonus();
+
+}
+
+
+void display() {
+
+System.out.println("Name: " + name);
+
+System.out.println("Basic Salary: " + basicSalary);
+
+System.out.println("Bonus: " + calculateBonus());
+
+System.out.println("Total Salary: " + calculateTotalSalary());
+
+}
+
+}
+
+
+public class Main {
+
+public static void main(String[] args) {
+
+
+Scanner sc = new Scanner(System.in);
+
+
+Employee e = new Employee();
+
+
+String name = sc.next();
+
+int salary = sc.nextInt();
+
+
+e.setDetails(name, salary);
+
+e.display();
+
+
+}
+
+}
+
+Output:
+
+Nithish
+
+20000
+
+Name: Arun
